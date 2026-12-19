@@ -104,6 +104,7 @@ harness-mirror/
 | Skill | 담당 |
 |---|---|
 | `design` (인덱스) | sub-skill 매핑만 |
+| `dashboard-plan` | 대시보드 기획 절차 (선행) — 사용자 정의 → 사용자별 페이지 → 정보 명세 → 와이어 A/B/C → 시나리오 검증 → 목업 |
 | `design-layout` | 전체 페이지 골격 설계 (8 섹션 + 반응형 그리드) — 부트스트랩 STEP 3 시트 스키마 우선 참조, 없으면 스케치 요청 |
 | `design-chart` | 분류 코드(L-1~T-1) 차트 / 차트+표 결합(C-24) / 신규 SVG 양식 |
 | `design-component` | 신규 컴포넌트(C-XX) / 카드 변형(V4) / iframe srcdoc 미리보기 |

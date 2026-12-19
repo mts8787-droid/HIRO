@@ -45,6 +45,7 @@ CLAUDE.md 와 스킬이 충돌하면 사용자 지시를 따른다.
 | 신규 카테고리 · 시트 · 매핑 추가 | `data-add` |
 | 데이터 이상 · 차트 빈값 · MoM 부호 반대 · 동기화 이상 | `data-debug` |
 | 파서 분할 · silent fallback 정리 · 매핑 single source 통합 | `data-refactor` |
+| 대시보드 기획 · 구조 재검토 · 사용자/페이지 정의 · 목업 피드백 반영 | `dashboard-plan` (→ 그 다음 `design-layout`) |
 | 전체 페이지 / 대시보드 골격 설계 | `design-layout` |
 | 차트 1개 · 분류코드(L-1~T-1) · 차트+표 정렬 | `design-chart` |
 | 카드 / 컴포넌트 1개 추가 (C-XX) | `design-component` |
