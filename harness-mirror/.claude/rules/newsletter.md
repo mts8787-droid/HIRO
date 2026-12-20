@@ -208,6 +208,29 @@ NEVER  AI 프롬프트에 경쟁비를 백분율로 주입 → 모델이 그대�
 ```
 
 ---
+## 7-1. 템플릿 버전 관리 (2026-12-20)
+
+뉴스레터는 템플릿 단위로 관리한다. 작성본(저장본)은 `meta.letterTemplate` 에 템플릿 id 를 갖고, 없으면 `monthly` 로 연다 (기존 저장본 호환).
+
+| 묶음 | 템플릿 id | 구성 방식 |
+|---|---|---|
+| 2026 월간 템플릿 | `monthly`, `semiannual` | 데이터형 (`src/emailTemplate.js`, 시트 연동) |
+| 연간 결산 템플릿 | `yearend-2026` (12월 뉴스레터 V34) | 인사이트형 (`src/templates/insightEngine.js` + `src/templates/docs/yearend2026.js`) |
+| 2027 신규 템플릿 | `v2027-monthly`, `v2027-quarterly`, `v2027-annual` | 인사이트형 (`src/templates/docs/v2027.js`) |
+
+- 등록부 single source: `src/templates/registry.js` (`TEMPLATES`, `TEMPLATE_FAMILIES`). 템플릿 추가는 여기 한 줄 + 문서(doc) 파일.
+- 인사이트형 문구는 `[KO, EN]` 쌍. 어드민에서 고친 값은 `meta.ins_<doc id>_<블록 id>…` 에 저장되고 KO/EN 이 독립이다 (`src/shared/enMeta.js` 의 `ins_` prefix).
+- 인사이트형 그림은 `assets/newsletter/<템플릿>/<lang>/` 에 두고 서버가 `/nl-assets` 로 공개 서빙한다 (메일 수신자가 세션 없이 받음). 영문 그림이 없으면 ko 그림을 쓴다.
+- 운영 설정(기본 템플릿, 목록 표시 여부, 표시 이름)은 어드민 '템플릿 관리'에서 바꾸고 서버 `data/newsletter-templates.json` 에 저장한다 (`/api/newsletter-templates`).
+
+**ANTI-PATTERN**
+```
+NEVER  템플릿 분기를 화면 코드에 인라인 작성 (meta.letterTemplate === '...') → registry.js 의 templateOfMeta / getTemplate 사용
+NEVER  인사이트 템플릿 그림을 base64 로 문서에 내장 → assets/newsletter + /nl-assets 절대 주소
+NEVER  인사이트 문서의 블록 id 를 바꾸거나 재사용 → 저장본의 편집값(meta.ins_*)이 다른 블록에 붙는다
+```
+
+---
 ## 8. RELATED RULES
 
 - `.claude/rules/design.md` §5.2 (newsletter containerWidth), §C-21~C-23 (V1/V2/V3 카드 정의), §C-10 (미니 트렌드 바), §4.4 (Typography KO/EN)
