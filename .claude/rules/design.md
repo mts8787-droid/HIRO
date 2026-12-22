@@ -150,7 +150,7 @@ border-radius card 8~12px | badge 5~6px | bar 4px top
 - 예외: 사용 Tip · 설명 문단 · 각주 · 질문 목록(확인 Checklist)은 문장 가능
 
 **2. 영어는 간단한 핵심 용어만 — 라벨을 통째로 영어로 바꾸지 않음**
-- 영어로 쓰는 것: Bot · Search Bot · Training Bot · Agentic Browsing · Agent · Refresh · Coverage · Session · Overview
+- 영어로 쓰는 것: Bot · Search Bot · Agentic Browsing · Agent (조합 예: `학습 Bot` · `사용자 요청 Bot`) · Refresh · Coverage · Session · Overview
 - 나머지는 한글 명사형: `Bot별 트래픽` · `Refresh 주기` · `핵심 페이지 Coverage` · `Bot별 확인 결과` · `운영사` · `증감`
 - ✗ `Traffic by Bot` · `Verification Result by Bot` · `Operator` · `Pass Rate` (통째 영어)
 
