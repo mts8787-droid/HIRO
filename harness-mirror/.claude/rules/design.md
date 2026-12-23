@@ -142,6 +142,34 @@ gap-xs 3px  | gap-sm 6px  | gap-md 12px | gap-lg 24px
 border-radius card 8~12px | badge 5~6px | bar 4px top
 ```
 
+### 4.6 라벨 · 용어 작성 규칙 (대시보드 · 문서 공통, 2026-12-22 사용자 지시)
+
+> 출처: Crawling 목업 리뷰 — "무엇을 읽나 / 어떻게 오나 같은 문장형으로 쓰지 마. 영어로 쓸 수 있는 건 영어로, 개발 용어는 영어로." → 후속: "너무 영어로 많이 바뀌었어. 진짜 간단한 영어만."
+
+**1. 라벨은 명사형 · 짧게 — 문장형 · 질문형 금지**
+- 적용 대상: 메뉴(LNB · GNB · 탭) · 그룹명 · 카드 제목 · KPI 라벨 · 표 머리 · 범례 · 문서 제목과 소제목
+- ✗ `무엇을 읽나` · `어떻게 오나` · `얼마나 자주 · 넓게` · `한 번 방문에 몇 쪽을 읽나` · `결론 먼저 — 지금 확인해야 할 5가지` · `무엇이 다른가`
+- ✓ `방문 콘텐츠` · `유입` · `크롤 현황` · `Session당 페이지 수` · `핵심 확인 사항 5가지` · `접근 유형 4가지 비교`
+- 예외: 사용 Tip · 설명 문단 · 각주 · 질문 목록(확인 Checklist)은 문장 가능
+
+**2. 영어는 간단한 핵심 용어만 — 라벨을 통째로 영어로 바꾸지 않음**
+- 영어로 쓰는 것: Bot · Search Bot · Agentic Browsing · Agent (조합 예: `학습 Bot` · `사용자 요청 Bot`) · Refresh · Coverage · Session · Overview
+- 나머지는 한글 명사형: `Bot별 트래픽` · `Refresh 주기` · `핵심 페이지 Coverage` · `Bot별 확인 결과` · `운영사` · `증감`
+- ✗ `Traffic by Bot` · `Verification Result by Bot` · `Operator` · `Pass Rate` (통째 영어)
+
+**3. 개발 용어는 영어, 프로토콜 · 헤더 · 필드명은 원문 그대로**
+- 예: Reverse DNS · return · IP · User-Agent · Referer · Content-Type · Signature 헤더
+- 헤더 · 필드 · 파일명은 원문 표기: `Signature-Agent` · `Signature-Input` · `True-Client-IP` · `robots.txt` · `llms.txt` · `hreflang alternate`
+- ✗ `역방향 DNS` · `리턴값` · `서명 헤더` · `리퍼러` · `리프레시 주기`
+
+**ANTI-PATTERN**
+```
+NEVER  메뉴 · 카드 제목 · 표 머리를 문장형 · 질문형으로 ("무엇을 읽나", "어떻게 오나")
+NEVER  핵심 용어를 한글 음차로 (서치봇, 에이전틱 브라우징, 리프레시, 커버리지)
+NEVER  라벨 · 제목을 통째로 영어로 (Traffic by Bot, Pass Rate) → 한글 명사형 + 핵심 용어만 영어
+NEVER  개발 용어 · 헤더명을 한글로 풀기 (역방향 DNS, 리턴값, 서명 헤더)
+```
+
 ## 5. DESIGN DIRECTIVES
 
 ### 5.1 SVG Chart 변경
